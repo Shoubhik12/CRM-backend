@@ -41,7 +41,7 @@ app.post("/leads", async (req,res) => {
 
 async function readLeads() {
     try {
-        const data = await Lead.find()
+        const data = await Lead.find().populate("salesAgent","name")
         return data
     } catch (error) {
         throw error        
