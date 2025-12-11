@@ -182,7 +182,7 @@ app.post("/leads/:id/comments", async (req,res) => {
 
 async function readComments(leadId) {
     try {
-        const data = await Comment.find({lead:leadId}).populate("salesAgent","name")
+        const data = await Comment.find({lead:leadId}).populate("author","name")
         return data
     } catch (error) {
         throw error        
