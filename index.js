@@ -156,6 +156,30 @@ app.get("/agents", async (req,res)=>{
     }
 })
 
+async function deleteAgent(agId) {
+    try {
+        const delData = await SalesAgent.findByIdAndDelete(agId)
+        return delData
+    } catch (error) {
+        throw error
+    }
+}
+
+app.delete("/agents/:id", async (req,res) => {
+    try {
+        const data = await deleteAgent(req.params.id)
+        if(data){
+             res.status(200).json({message:"Agent deleted successfully."})
+        } 
+        else{
+            res.status(404).json({error:"Agent not deleted."})
+        }
+    } catch (error) {
+        res.status(500).json({error:"Agent not found"})
+    }
+    
+})
+
 
 async function createComment(comment) {
     try {
